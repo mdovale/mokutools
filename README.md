@@ -2,6 +2,7 @@
 
 [![PyPI](https://img.shields.io/pypi/v/mokutools)](https://pypi.org/project/mokutools/)
 [![tests](https://github.com/mdovale/mokutools/actions/workflows/tests.yml/badge.svg)](https://github.com/mdovale/mokutools/actions/workflows/tests.yml)
+[![docs](https://github.com/mdovale/mokutools/actions/workflows/docs.yml/badge.svg)](https://mdovale.github.io/mokutools/)
 
 **Liquid Instruments Moku:Lab and Moku:Pro File Management and Data Analysis Tools**
 
@@ -156,6 +157,8 @@ display(widget)
 ```
 
 ## Documentation
+
+Documentation: <https://mdovale.github.io/mokutools/>.
 
 See the example notebooks in the `notebooks/` directory:
 

@@ -1,0 +1,34 @@
+site_name: mokutools
+site_description: Phasemeter file loading and SSD file transfer for Moku:Lab and Moku:Pro
+site_url: https://mdovale.github.io/mokutools/
+repo_url: https://github.com/mdovale/mokutools
+repo_name: mdovale/mokutools
+docs_dir: docs
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.expand
+    - toc.follow
+    - content.code.copy
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences
+nav:
+  - Home: index.md
+  - Reference:
+      - Overview: reference/index.md
+      - Phasemeter: reference/phasemeter.md
+      - File formats: reference/file-formats.md
+      - Device files: reference/device-files.md
+      - Command line: reference/command-line.md
+      - Notebooks: reference/notebooks.md
+      - Legacy filetools: reference/filetools.md
+validation:
+  links:
+    not_found: warn
+    absolute_links: ignore
+    unrecognized_links: warn
+    anchors: warn
