@@ -1,6 +1,7 @@
 # mokutools
 
 [![PyPI](https://img.shields.io/pypi/v/mokutools)](https://pypi.org/project/mokutools/)
+[![tests](https://github.com/mdovale/mokutools/actions/workflows/tests.yml/badge.svg)](https://github.com/mdovale/mokutools/actions/workflows/tests.yml)
 
 **Liquid Instruments Moku:Lab and Moku:Pro File Management and Data Analysis Tools**
 
