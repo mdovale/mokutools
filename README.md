@@ -1,5 +1,7 @@
 # mokutools
 
+[![PyPI](https://img.shields.io/pypi/v/mokutools)](https://pypi.org/project/mokutools/)
+
 **Liquid Instruments Moku:Lab and Moku:Pro File Management and Data Analysis Tools**
 
 A Python library for file management in Liquid Instruments Moku:Lab and Moku:Pro, with additional features for processing and analyzing of Moku Phasemeter data.
@@ -14,18 +16,16 @@ A Python library for file management in Liquid Instruments Moku:Lab and Moku:Pro
 
 ## Installation
 
-Install from source:
+```bash
+pip install mokutools
+```
+
+For development:
 
 ```bash
 git clone https://github.com/mdovale/mokutools.git
 cd mokutools
-pip install -e .
-```
-
-Or install with development dependencies:
-
-```bash
-pip install -e ".[dev]"
+pip install -e '.[dev]'
 ```
 
 ## Requirements
