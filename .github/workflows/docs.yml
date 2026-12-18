@@ -10,9 +10,11 @@ permissions:
   pages: write
   id-token: write
 
+# Pages runs one deployment at a time. Cancelling an in-progress deploy
+# makes the next one fail immediately, so let the current run finish.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -33,9 +35,35 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    # Three attempts, each allowed to poll for the action's 10 minute cap.
+    timeout-minutes: 45
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url || steps.final.outputs.page_url }}
     steps:
-      - id: deployment
+      # Pages often creates the deployment and then returns a terminal
+      # deployment_failed, or sits in syncing_files until this action times
+      # out. The action does not retry that status, so the job does.
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Pause before retrying Pages
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages (retry)
+        id: retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: Pause before retrying Pages
+        if: steps.deployment.outcome == 'failure' && steps.retry.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to GitHub Pages (final retry)
+        id: final
+        if: steps.deployment.outcome == 'failure' && steps.retry.outcome == 'failure'
         uses: actions/deploy-pages@v4
